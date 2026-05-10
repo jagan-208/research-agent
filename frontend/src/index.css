@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body-main antialiased min-h-screen selection:bg-primary/30;
+  }
+}
+
+@layer components {
+  .panel {
+    background-color: #18181b; /* Level 1 (Panels): Zinc-900 equivalent */
+    border: 1px solid #27272a; /* Zinc-800 equivalent border */
+  }
+
+  .search-glow:focus-within {
+    border-color: #34d399; /* Emerald-400 equivalent */
+    box-shadow: 0 0 12px -1px rgba(52, 211, 153, 0.4); /* Emerald outer shadow */
+  }
+
+  /* LangGraph workflow visualization styles */
+  .workflow-line-v {
+    position: absolute;
+    width: 1px;
+    background-color: theme('colors.outline-variant');
+    z-index: 0;
+  }
+  
+  .workflow-line-h {
+    position: absolute;
+    height: 1px;
+    background-color: theme('colors.outline-variant');
+    z-index: 0;
+  }
+
+  .pulse-border {
+    animation: pulse-border-anim 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes pulse-border-anim {
+  0%, 100% { border-color: theme('colors.outline-variant'); }
+  50% { border-color: theme('colors.primary'); box-shadow: 0 0 8px theme('colors.primary-container/30'); }
+}
+
+/* Custom scrollbar for data grids */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1c1b1d; 
+}
+::-webkit-scrollbar-thumb {
+  background: #3c4a42; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #85948b; 
+}
