@@ -342,6 +342,38 @@ async def get_all_users():
     finally:
         conn.close()
 
+@app.delete("/auth/users")
+async def delete_all_users():
+    """Delete all users from the database."""
+    from auth import _get_connection
+    conn = _get_connection()
+    try:
+        conn.execute("DELETE FROM users")
+        conn.commit()
+        return {"message": "All users deleted successfully."}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        conn.close()
+
+@app.delete("/auth/users/{user_id}")
+async def delete_user(user_id: int):
+    """Delete a specific user by ID."""
+    from auth import _get_connection
+    conn = _get_connection()
+    try:
+        result = conn.execute("DELETE FROM users WHERE id = ?", (user_id,))
+        conn.commit()
+        if result.rowcount == 0:
+            raise HTTPException(status_code=404, detail="User not found.")
+        return {"message": f"User {user_id} deleted successfully."}
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        conn.close()
+
 # --- RESEARCH ENDPOINT ---
 
 @app.post("/research", response_model=QueryResponse)
