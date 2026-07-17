@@ -4,9 +4,12 @@ import LandingPage from './components/LandingPage';
 import ProcessingPage from './components/ProcessingPage';
 import ResultsPage from './components/ResultsPage';
 import LoginPage from './components/LoginPage';
+import SignupPage from './components/SignupPage';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authView, setAuthView] = useState('login'); // 'login' | 'signup'
+  const [signupSuccess, setSignupSuccess] = useState('');
   const [viewState, setViewState] = useState('landing'); // 'landing', 'chat'
   const [history, setHistory] = useState([]);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -76,12 +79,39 @@ function App() {
 
   const handleLogout = () => {
     setIsAuthenticated(false);
+    setAuthView('login');
+    setSignupSuccess('');
     setViewState('landing');
     setHistory([]);
   };
 
+  // --- Auth screens ---
   if (!isAuthenticated) {
-    return <LoginPage onLogin={() => setIsAuthenticated(true)} />;
+    if (authView === 'signup') {
+      return (
+        <SignupPage
+          onSignupSuccess={() => {
+            setSignupSuccess('Account created successfully! Please sign in.');
+            setAuthView('login');
+          }}
+          onSwitchToLogin={() => {
+            setSignupSuccess('');
+            setAuthView('login');
+          }}
+        />
+      );
+    }
+
+    return (
+      <LoginPage
+        onLogin={() => setIsAuthenticated(true)}
+        onSwitchToSignup={() => {
+          setSignupSuccess('');
+          setAuthView('signup');
+        }}
+        successMessage={signupSuccess}
+      />
+    );
   }
 
   return (
@@ -91,11 +121,12 @@ function App() {
       {viewState !== 'landing' ? (
         <div className="flex flex-1 pt-16 h-[calc(100vh-64px)] overflow-hidden">
           <main className="flex-1 bg-surface-dim h-full w-full relative">
-            <ResultsPage 
-              history={history} 
-              isProcessing={isProcessing} 
+            <ResultsPage
+              history={history}
+              isProcessing={isProcessing}
               isFollowUp={isFollowUpState}
-              onAnalyze={handleAnalyze} 
+              onAnalyze={handleAnalyze}
+              onReset={handleReset}
             />
           </main>
         </div>
