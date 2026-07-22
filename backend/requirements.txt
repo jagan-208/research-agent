@@ -1,0 +1,8 @@
+langgraph
+nest_asyncio
+fastapi
+ddgs
+crawl4ai
+feedparser
+uvicorn
+playwright 

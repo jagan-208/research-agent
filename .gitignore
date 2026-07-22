@@ -13,6 +13,7 @@ dist/
 
 # Logs
 *.txt
+!backend/requirements.txt
 *.log
 
 # OS
